@@ -1,0 +1,75 @@
+{
+  "_comment": "Bioengineering departments. Only entries whose homepage was actually seen are listed; 'basis' records how. This is a directory of institutions the board follows, not a ranking, and it is deliberately short rather than padded. Add entries as you verify them. 'feed' links the department into feeds.json so its news flows into the board; leave it null if the department publishes none.",
+  "programs": [
+    {
+      "slug": "uc-berkeley",
+      "name": "UC Berkeley, Department of Bioengineering",
+      "url": "https://bioeng.berkeley.edu",
+      "place": "Berkeley, California",
+      "note": "Joint programs with UCSF. Nearest major department to the South Bay after Stanford.",
+      "feed": null,
+      "status": "verified",
+      "basis": "ranks for the query 'bioeng'; homepage URL seen in Google results 2026-11-13"
+    },
+    {
+      "slug": "stanford",
+      "name": "Stanford University, Department of Bioengineering",
+      "url": "https://bioengineering.stanford.edu",
+      "place": "Stanford, California",
+      "note": "Jointly held by the Schools of Engineering and Medicine.",
+      "feed": null,
+      "status": "verified",
+      "basis": "department pages at bioengineering.stanford.edu seen 2026-11-13"
+    },
+    {
+      "slug": "ucla",
+      "name": "UCLA, Department of Bioengineering",
+      "url": "https://bioeng.ucla.edu",
+      "place": "Los Angeles, California",
+      "note": null,
+      "feed": null,
+      "status": "verified",
+      "basis": "ranks for the query 'bioeng'; homepage URL seen in Google results 2026-11-13"
+    },
+    {
+      "slug": "uc-san-diego",
+      "name": "UC San Diego, Shu Chien-Gene Lay Department of Bioengineering",
+      "url": "https://be.ucsd.edu",
+      "place": "La Jolla, California",
+      "note": "Department founded 1994.",
+      "feed": null,
+      "status": "verified",
+      "basis": "be.ucsd.edu/about seen 2026-11-13"
+    },
+    {
+      "slug": "uc-riverside",
+      "name": "UC Riverside, Department of Bioengineering",
+      "url": "https://bioeng.ucr.edu",
+      "place": "Riverside, California",
+      "note": null,
+      "feed": null,
+      "status": "verified",
+      "basis": "ranks for the query 'bioeng'; homepage URL seen in Google results 2026-11-13"
+    },
+    {
+      "slug": "mit",
+      "name": "MIT, Department of Biological Engineering",
+      "url": "https://catalog.mit.edu/schools/engineering/biological-engineering",
+      "place": "Cambridge, Massachusetts",
+      "note": "Course 20. The catalog page is linked because the department homepage was not confirmed.",
+      "feed": null,
+      "status": "partial",
+      "basis": "MIT catalog page seen 2026-11-13; department site URL NOT verified"
+    },
+    {
+      "slug": "pittsburgh",
+      "name": "University of Pittsburgh, Department of Bioengineering",
+      "url": "https://news.engineering.pitt.edu/tagfeed/en-us/tags/bioengineering",
+      "place": "Pittsburgh, Pennsylvania",
+      "note": "Publishes a bioengineering news feed, which the board follows.",
+      "feed": "https://news.engineering.pitt.edu/tagfeed/en-us/tags/bioengineering",
+      "status": "verified",
+      "basis": "feed XML seen 2026-11-13"
+    }
+  ]
+}

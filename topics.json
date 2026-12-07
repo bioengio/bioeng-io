@@ -1,0 +1,272 @@
+{
+  "_comment": "Topic pages. 'match' is a list of case-insensitive regex fragments tested against the item title, plus the abstract for sources flagged open:true in feeds.json. 'blurb' is original copy written for bioeng.io: it is the page's reason to exist and the thing search indexes, so keep it specific and do not pad it. A topic page is only written when it has at least MIN_TOPIC_ITEMS items.",
+  "topics": [
+    {
+      "slug": "protein-design",
+      "name": "Protein design",
+      "blurb": "Computational design of new proteins and enzymes: diffusion and language models over sequence and structure, de novo binders, and the benchmarks people are arguing about. Preprints dominate here, which is why this page runs ahead of the journals.",
+      "match": [
+        "protein design",
+        "de novo protein",
+        "protein language model",
+        "esm-?\\d",
+        "alphafold",
+        "rosetta",
+        "binder design",
+        "inverse folding",
+        "protein structure prediction"
+      ]
+    },
+    {
+      "slug": "enzyme-engineering",
+      "name": "Enzyme engineering",
+      "blurb": "Directed evolution, computational enzyme design, and the industrial scale-up problem: an enzyme that works in a plate rarely works in a fermenter. Covers biocatalysis for chemicals, plastics degradation, and cell-free systems.",
+      "match": [
+        "enzyme",
+        "biocatal",
+        "directed evolution",
+        "catalytic antibod",
+        "esterase",
+        "polymerase engineering",
+        "cell-?free"
+      ]
+    },
+    {
+      "slug": "crispr-gene-editing",
+      "name": "CRISPR and gene editing",
+      "blurb": "Base and prime editing, delivery, off-target measurement, and the clinical pipeline. Delivery remains the bottleneck rather than the editing chemistry, so coverage here skews toward vectors and tissue targeting.",
+      "match": [
+        "crispr",
+        "cas9",
+        "cas12",
+        "cas13",
+        "base edit",
+        "prime edit",
+        "gene edit",
+        "zinc finger nuclease",
+        "talen"
+      ]
+    },
+    {
+      "slug": "gene-and-cell-therapy",
+      "name": "Gene and cell therapy",
+      "blurb": "AAV and lipid-nanoparticle delivery, CAR-T and allogeneic cell products, manufacturing cost, and the durability question. The economics of one-time therapies get as much attention here as the biology.",
+      "match": [
+        "gene therapy",
+        "cell therapy",
+        "car-?t",
+        "aav",
+        "lentivir",
+        "lipid nanoparticle",
+        "\\blnp\\b",
+        "allogeneic",
+        "ex vivo"
+      ]
+    },
+    {
+      "slug": "synthetic-biology",
+      "name": "Synthetic biology",
+      "blurb": "Engineered genetic circuits, chassis organisms, minimal cells, and the standardization effort that keeps not quite arriving. Includes biosensors and whole-genome synthesis.",
+      "match": [
+        "synthetic biolog",
+        "synbio",
+        "genetic circuit",
+        "minimal cell",
+        "genome synthesis",
+        "biosensor",
+        "chassis organism",
+        "orthogonal riboso",
+        "xenobiolog"
+      ]
+    },
+    {
+      "slug": "biomanufacturing",
+      "name": "Biomanufacturing",
+      "blurb": "Fermentation, precision fermentation, continuous bioprocessing, and the capital problem: scale-up plants are where synthetic biology companies have most often run out of money. Covers CDMOs and capacity.",
+      "match": [
+        "biomanufactur",
+        "fermentation",
+        "bioprocess",
+        "bioreactor",
+        "scale-?up",
+        "cdmo",
+        "precision fermentation",
+        "cultivated meat",
+        "cell-cultured"
+      ]
+    },
+    {
+      "slug": "ai-in-biology",
+      "name": "AI in biology",
+      "blurb": "Models trained on biological data and the question of whether they generalize: virtual cells, foundation models for sequence and imaging, lab automation, and self-driving labs. The gap between benchmark performance and wet-lab replication is the recurring theme.",
+      "match": [
+        "machine learning",
+        "deep learning",
+        "foundation model",
+        "neural network",
+        "virtual cell",
+        "self-?driving lab",
+        "lab automation",
+        "diffusion model",
+        "generative model",
+        "protein language model",
+        "alphafold",
+        "\\b(ai|artificial intelligence)\\b[^.]{0,60}\\b(biolog|protein|genom|drug|cell|clinical|molecul|patient)",
+        "\\b(biolog|protein|genom|drug discovery|cell|clinical|molecul)\\w*[^.]{0,60}\\b(ai|artificial intelligence)\\b"
+      ]
+    },
+    {
+      "slug": "sequencing-and-omics",
+      "name": "Sequencing and omics",
+      "blurb": "Sequencing chemistry and cost, single-cell and spatial methods, long reads, and proteomics. Instrument launches and the price per genome drive most of the news.",
+      "match": [
+        "sequencing",
+        "single-?cell",
+        "spatial transcriptom",
+        "long-?read",
+        "nanopore",
+        "proteomic",
+        "metabolomic",
+        "multi-?omic",
+        "scrna",
+        "genomics"
+      ]
+    },
+    {
+      "slug": "microbiome",
+      "name": "Microbiome",
+      "blurb": "Engineered consortia, live biotherapeutics, the gut-immune axis, and the reproducibility problem that has dogged the field since the first association studies.",
+      "match": [
+        "microbiome",
+        "microbiota",
+        "gut bacteri",
+        "live biotherapeutic",
+        "probiotic",
+        "fecal microbiota",
+        "engineered bacteri"
+      ]
+    },
+    {
+      "slug": "organoids-and-tissue",
+      "name": "Organoids and tissue engineering",
+      "blurb": "Organoids, organ-on-chip, bioprinting, and the regulatory shift away from animal models. Whether these systems predict human response better than the animals they replace is the open question.",
+      "match": [
+        "organoid",
+        "organ-on-?a?-?chip",
+        "bioprint",
+        "tissue engineer",
+        "scaffold",
+        "regenerative medicine",
+        "decellulariz",
+        "organ transplant"
+      ]
+    },
+    {
+      "slug": "mrna-and-vaccines",
+      "name": "mRNA and vaccines",
+      "blurb": "mRNA design and delivery, self-amplifying constructs, thermostability, and vaccine platform economics after the pandemic contraction.",
+      "match": [
+        "mrna",
+        "self-?amplifying",
+        "vaccine",
+        "immunogen",
+        "saRNA",
+        "circular rna"
+      ]
+    },
+    {
+      "slug": "neurotechnology",
+      "name": "Neurotechnology",
+      "blurb": "Brain-computer interfaces, neural recording at scale, connectomics, and neuromodulation. Electrode longevity and signal degradation get more coverage than the demos.",
+      "match": [
+        "brain-?computer interface",
+        "\\bbci\\b",
+        "neural implant",
+        "neuroprosthe",
+        "connectom",
+        "neuromodulation",
+        "electrode array",
+        "optogenetic"
+      ]
+    },
+    {
+      "slug": "biosecurity",
+      "name": "Biosecurity",
+      "blurb": "Screening of synthesis orders, dual-use review, model-release norms, and pathogen surveillance. Policy and technical controls are covered together because neither works without the other.",
+      "match": [
+        "biosecurity",
+        "biosafety",
+        "dual-?use",
+        "gain-?of-?function",
+        "pathogen surveillance",
+        "synthesis screening",
+        "select agent",
+        "biodefen[cs]e",
+        "biorisk",
+        "bioterror",
+        "synthetic dna",
+        "dna synthesis screening",
+        "biothreat"
+      ]
+    },
+    {
+      "slug": "funding-and-deals",
+      "name": "Funding and deals",
+      "blurb": "Rounds, licensing deals, acquisitions, and shutdowns across engineering biology. Headline-only by necessity: most of this reporting sits behind trade-press paywalls.",
+      "match": [
+        "raises \\$",
+        "raised \\$",
+        "series [a-e] (round|financing|funding)",
+        "seed round",
+        "funding round",
+        "acquires",
+        "acquired by",
+        "to acquire",
+        "\\bmerger\\b",
+        "takeover",
+        "\\bipo\\b",
+        "licensing deal",
+        "shuts down",
+        "layoff",
+        "\\$\\d+(\\.\\d+)? ?(million|billion|m|b)\\b",
+        "\\bbets \\$"
+      ]
+    },
+    {
+      "slug": "regulation-and-approvals",
+      "name": "Regulation and approvals",
+      "blurb": "FDA and EMA decisions, platform guidance, clinical holds, and reimbursement. Approval language matters more than the headline, so links here go straight to the primary notice where one exists.",
+      "match": [
+        "\\bfda\\b",
+        "\\bema\\b",
+        "approval",
+        "approves",
+        "clinical hold",
+        "breakthrough designation",
+        "orphan drug",
+        "reimbursement",
+        "\\bnice\\b guidance",
+        "phase (1|2|3|i{1,3})\\b"
+      ]
+    },
+    {
+      "slug": "bay-area",
+      "name": "Bay Area",
+      "blurb": "Engineering biology in the South Bay, the Peninsula and San Francisco: lab space and its scarcity, local companies and institutes, and who is hiring. The nearest thing this board has to a local paper.",
+      "match": [
+        "bay area",
+        "san francisco",
+        "south san francisco",
+        "\\bsouth bay\\b",
+        "stanford",
+        "\\buc ?berkeley\\b",
+        "\\bucsf\\b",
+        "silicon valley",
+        "emeryville",
+        "\\bmbc biolabs\\b",
+        "biocurious",
+        "wet-?lab space"
+      ]
+    }
+  ]
+}

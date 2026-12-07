@@ -1,0 +1,317 @@
+{
+  "_comment": "Source list. section: research|news|community. weight: ranking multiplier. open:true means open-access: abstracts may be stored and shown on bioeng.io; everything else is headline-and-link only. format: rss (default, covers RSS/Atom/RDF), europepmc (JSON REST), bluesky (AT Protocol JSON). status: verified = feed content seen on 2026-11-13; pattern = publisher's documented or observed URL convention, not fetched; unverified = constructed, check the first run log. The build prints one line per source and writes public/data/sources.json: delete whatever errors.",
+  "sources": [
+    {
+      "_group": "Preprint servers: open access, the core of what bioeng.io can host"
+    },
+    {
+      "name": "bioRxiv: Bioengineering + Synthetic Biology + Systems Biology",
+      "short": "bioRxiv",
+      "section": "research",
+      "weight": 1.0,
+      "open": true,
+      "status": "verified",
+      "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=bioengineering+synthetic_biology+systems_biology",
+      "basis": "connect.biorxiv.org documents subject feeds joined with +"
+    },
+    {
+      "name": "bioRxiv: Bioinformatics + Genomics + Genetics",
+      "short": "bioRxiv",
+      "section": "research",
+      "weight": 0.7,
+      "open": true,
+      "status": "verified",
+      "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=bioinformatics+genomics+genetics",
+      "basis": "same documented pattern"
+    },
+    {
+      "name": "bioRxiv: Molecular Biology + Biochemistry + Biophysics",
+      "short": "bioRxiv",
+      "section": "research",
+      "weight": 0.6,
+      "open": true,
+      "status": "verified",
+      "url": "https://connect.biorxiv.org/biorxiv_xml.php?subject=molecular_biology+biochemistry+biophysics",
+      "basis": "same documented pattern"
+    },
+    {
+      "name": "arXiv q-bio (quantitative biology)",
+      "short": "arXiv",
+      "section": "research",
+      "weight": 0.8,
+      "open": true,
+      "status": "verified",
+      "url": "https://rss.arxiv.org/rss/q-bio",
+      "basis": "arXiv's documented rss host"
+    },
+    {
+      "name": "arXiv q-bio.QM (quantitative methods)",
+      "short": "arXiv",
+      "section": "research",
+      "weight": 0.7,
+      "open": true,
+      "status": "pattern",
+      "url": "https://rss.arxiv.org/rss/q-bio.QM",
+      "basis": "same host, subcategory suffix"
+    },
+    {
+      "_group": "Open-access journals: abstracts hostable"
+    },
+    {
+      "name": "eLife: Computational and Systems Biology",
+      "short": "eLife",
+      "section": "research",
+      "weight": 1.3,
+      "open": true,
+      "status": "verified",
+      "url": "https://elifesciences.org/rss/subject/computational-systems-biology.xml",
+      "basis": "feed XML returned with Oct 2026 lastBuildDate"
+    },
+    {
+      "name": "eLife: Biochemistry and Chemical Biology",
+      "short": "eLife",
+      "section": "research",
+      "weight": 1.2,
+      "open": true,
+      "status": "verified",
+      "url": "https://elifesciences.org/rss/subject/biochemistry-chemical-biology.xml",
+      "basis": "feed XML returned in search"
+    },
+    {
+      "name": "eLife: Structural Biology and Molecular Biophysics",
+      "short": "eLife",
+      "section": "research",
+      "weight": 1.1,
+      "open": true,
+      "status": "verified",
+      "url": "https://elifesciences.org/rss/subject/structural-biology-molecular-biophysics.xml",
+      "basis": "feed XML returned in search"
+    },
+    {
+      "name": "eLife: Stem Cells and Regenerative Medicine",
+      "short": "eLife",
+      "section": "research",
+      "weight": 1.1,
+      "open": true,
+      "status": "verified",
+      "url": "https://elifesciences.org/rss/subject/stem-cells-regenerative-medicine.xml",
+      "basis": "feed XML returned in search"
+    },
+    {
+      "name": "PLOS Biology",
+      "short": "PLOS",
+      "section": "research",
+      "weight": 1.2,
+      "open": true,
+      "status": "verified",
+      "url": "https://journals.plos.org/plosbiology/feed/atom",
+      "basis": "feed address confirmed live by Feeder"
+    },
+    {
+      "name": "PLOS Computational Biology",
+      "short": "PLOS",
+      "section": "research",
+      "weight": 1.1,
+      "open": true,
+      "status": "pattern",
+      "url": "https://journals.plos.org/ploscompbiol/feed/atom",
+      "basis": "same documented /<journal>/feed/atom pattern"
+    },
+    {
+      "name": "PLOS ONE: Synthetic Biology",
+      "short": "PLOS",
+      "section": "research",
+      "weight": 0.6,
+      "open": true,
+      "status": "pattern",
+      "url": "https://journals.plos.org/plosone/feed/atom",
+      "basis": "same pattern; high volume, hence the low weight"
+    },
+    {
+      "name": "Nature Communications",
+      "short": "Nat Comms",
+      "section": "research",
+      "weight": 1.3,
+      "open": true,
+      "status": "pattern",
+      "url": "https://www.nature.com/ncomms.rss",
+      "basis": "nature.com journal feeds follow /<code>.rss; ncomms is fully open access; flagged general: broad journal, items kept only if they mention biology",
+      "general": true
+    },
+    {
+      "name": "Scientific Reports",
+      "short": "Sci Reports",
+      "section": "research",
+      "weight": 0.5,
+      "open": true,
+      "status": "pattern",
+      "url": "https://www.nature.com/srep.rss",
+      "basis": "same pattern; open access, very high volume; flagged general: broad journal, items kept only if they mention biology",
+      "general": true
+    },
+    {
+      "name": "Nature Biotechnology",
+      "short": "Nat Biotech",
+      "section": "research",
+      "weight": 1.6,
+      "open": false,
+      "status": "pattern",
+      "url": "https://www.nature.com/nbt.rss",
+      "basis": "same pattern; paywalled, so headline-only"
+    },
+    {
+      "_group": "Europe PMC: open-access literature search, abstracts hostable"
+    },
+    {
+      "name": "Europe PMC: synthetic biology and bioengineering (open access)",
+      "short": "Europe PMC",
+      "section": "research",
+      "weight": 1.0,
+      "open": true,
+      "format": "europepmc",
+      "status": "verified",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22synthetic+biology%22+OR+%22bioengineering%22+OR+%22metabolic+engineering%22%29+AND+OPEN_ACCESS%3AY&format=json&resultType=core&pageSize=25&sort=P_PDATE_D+desc",
+      "basis": "returned items in the first live run, 2026-11-13"
+    },
+    {
+      "name": "Europe PMC: protein design and directed evolution (open access)",
+      "short": "Europe PMC",
+      "section": "research",
+      "weight": 1.0,
+      "open": true,
+      "format": "europepmc",
+      "status": "verified",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28%22protein+design%22+OR+%22directed+evolution%22+OR+%22enzyme+engineering%22%29+AND+OPEN_ACCESS%3AY&format=json&resultType=core&pageSize=25&sort=P_PDATE_D+desc",
+      "basis": "returned items in the first live run, 2026-11-13"
+    },
+    {
+      "_group": "Trade press: headline and link only. Several outlets covering one story is what triggers clustering, so overlap here is the point."
+    },
+    {
+      "name": "GEN - Genetic Engineering & Biotechnology News",
+      "short": "GEN",
+      "section": "news",
+      "weight": 1.2,
+      "open": false,
+      "status": "verified",
+      "url": "https://www.genengnews.com/feed/",
+      "basis": "feed XML seen"
+    },
+    {
+      "name": "STAT Biotech",
+      "short": "STAT",
+      "section": "news",
+      "weight": 1.3,
+      "open": false,
+      "status": "verified",
+      "url": "https://www.statnews.com/category/biotech/feed/",
+      "basis": "listed live by feedbagel"
+    },
+    {
+      "name": "STAT Health Tech",
+      "short": "STAT",
+      "section": "news",
+      "weight": 1.0,
+      "open": false,
+      "status": "pattern",
+      "url": "https://www.statnews.com/category/health-tech/feed/",
+      "basis": "same WordPress category pattern"
+    },
+    {
+      "name": "BioPharma Dive",
+      "short": "BioPharma Dive",
+      "section": "news",
+      "weight": 1.0,
+      "open": false,
+      "status": "pattern",
+      "url": "https://www.biopharmadive.com/feeds/news/",
+      "basis": "listed by Feedspot"
+    },
+    {
+      "name": "Labiotech.eu",
+      "short": "Labiotech",
+      "section": "news",
+      "weight": 0.8,
+      "open": false,
+      "status": "pattern",
+      "url": "https://www.labiotech.eu/feed/",
+      "basis": "listed by Feedspot"
+    },
+    {
+      "name": "Phys.org Biotechnology",
+      "short": "Phys.org",
+      "section": "news",
+      "weight": 0.7,
+      "open": false,
+      "status": "verified",
+      "url": "https://phys.org/rss-feed/biology-news/biotechnology/",
+      "basis": "feed XML seen"
+    },
+    {
+      "name": "ScienceDaily Biotechnology & Bioengineering",
+      "short": "ScienceDaily",
+      "section": "news",
+      "weight": 0.7,
+      "open": false,
+      "status": "verified",
+      "url": "https://www.sciencedaily.com/rss/plants_animals/biotechnology_and_bioengineering.xml",
+      "basis": "feed XML seen"
+    },
+    {
+      "_group": "Institutes and independent writing"
+    },
+    {
+      "name": "Wyss Institute: Synthetic Biology",
+      "short": "Wyss",
+      "section": "news",
+      "weight": 0.9,
+      "open": false,
+      "status": "verified",
+      "url": "https://wyss.harvard.edu/discipline/synthetic-biology/feed/",
+      "basis": "feed XML seen, Sep 2026 pubDate"
+    },
+    {
+      "name": "Asimov Press",
+      "short": "Asimov Press",
+      "section": "news",
+      "weight": 1.2,
+      "open": false,
+      "status": "pattern",
+      "url": "https://www.asimov.press/feed",
+      "basis": "Substack on the custom domain www.asimov.press, not press.asimov.com"
+    },
+    {
+      "name": "Broad Institute news",
+      "short": "Broad",
+      "section": "news",
+      "weight": 0.9,
+      "open": false,
+      "status": "verified",
+      "url": "https://phys.org/rss-feed/partners/broad-institute-of-mit-and-harvard/",
+      "basis": "Phys.org partner feed; XML confirmed. Broad's own feed URL is not published."
+    },
+    {
+      "_group": "Press-release wires. Low weight on purpose: these are the primary source for most funding and approval stories, which makes them good for clustering, but they will swamp the page if weighted like journalism."
+    },
+    {
+      "_group": "Community: where the field argues about the above"
+    },
+    {
+      "name": "Hacker News: bio stories (10+ points)",
+      "short": "HN",
+      "section": "community",
+      "weight": 1.5,
+      "open": false,
+      "status": "pattern",
+      "url": "https://hnrss.org/newest?q=biotech+OR+CRISPR+OR+%22synthetic+biology%22+OR+%22protein+design%22&points=10",
+      "basis": "shortened query: the longer one timed out; flagged general: its query matches comment text, so results need a biology check before they are kept",
+      "general": true
+    },
+    {
+      "_group": "Bluesky. Profile RSS exists (/profile/<handle>/rss) but strips the outbound link out of the post text, which makes it useless for harvesting links: so these use the unauthenticated AT Protocol endpoint instead, which returns the link card. Replace these handles with accounts you actually rate; they are placeholders."
+    },
+    {
+      "_group": "University departments. Two verified feeds; they supply local institutional news and, usefully, faculty and postdoc openings. Expand from programs.json as you confirm more."
+    }
+  ]
+}
