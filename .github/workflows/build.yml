@@ -1,0 +1,101 @@
+# Rebuilds bioeng.io and publishes it to GitHub Pages.
+#
+# When it runs:
+#   - every day at 4 AM Pacific, all year. GitHub's scheduler only speaks UTC, so there are
+#     two schedules (11:00 and 12:00 UTC) and the "gate" step keeps whichever one is 4 AM
+#     in California that day: 11:00 UTC in daylight time (PDT), 12:00 UTC in standard (PST).
+#     GitHub can start scheduled runs late when it is busy, sometimes by half an hour.
+#   - when you press "Run workflow" on the Actions tab.
+#   - when you change a source, topic, department, job or announcement file on main.
+#
+# data/items.json is the board's memory (first-seen times, ranking, 45-day window). Each
+# successful run commits it back so the next run starts from it. public/ is never committed:
+# it is built fresh and handed straight to Pages.
+name: Build and publish bioeng.io
+
+on:
+  schedule:
+    - cron: "0 11 * * *"   # 4 AM PDT (March to November)
+    - cron: "0 12 * * *"   # 4 AM PST (November to March)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - build.py
+      - feeds.json
+      - topics.json
+      - programs.json
+      - static/**
+      - data/jobs.json
+      - data/announcements.json
+      - .github/workflows/build.yml
+
+permissions:
+  contents: write   # to commit data/items.json back
+  pages: write
+  id-token: write
+
+concurrency:
+  group: bioeng-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+    steps:
+      - name: Keep only the 4 AM Pacific schedule
+        id: gate
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          off=$(TZ=America/Los_Angeles date +%z)
+          run=true
+          if [ "$SCHEDULE" = "0 11 * * *" ] && [ "$off" != "-0700" ]; then run=false; fi
+          if [ "$SCHEDULE" = "0 12 * * *" ] && [ "$off" != "-0800" ]; then run=false; fi
+          echo "Pacific offset $off, schedule '${SCHEDULE:-none}', run=$run"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Fetch sources and build the site
+        if: steps.gate.outputs.run == 'true'
+        run: python build.py
+
+      - name: Save the board's memory (data/items.json)
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "bioeng-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json
+          if git diff --cached --quiet; then
+            echo "No change to save."
+          else
+            git commit -m "data: daily refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
