@@ -51,19 +51,9 @@ CONTACT = "hello@bioeng.io"
 # alert, then sends the visitor to /thanks.html. See supabase/ and SETUP.md.
 FORMS_ENDPOINT = "https://eceoolxghzqnoohyvgkr.supabase.co/functions/v1/bioeng-io-forms"
 ORG_NAME = "bioeng.io"
-# Events are off until there is something on the calendar. An empty embedded calendar
-# says "nothing happens here" louder than having no calendar at all. Flip to True once a
-# date is set; the Luma constants below are already wired up.
-SHOW_EVENTS = False
 # sameAs tells search engines and agents that these profiles are the same entity. Add or
 # remove as the accounts change; wrong entries are worse than none.
-ORG_SAMEAS = [
-    "https://x.com/svbioeng",
-    "https://svbioeng.com",
-    "https://luma.com/bioeng",
-]
-LUMA_EMBED = "https://luma.com/embed/calendar/cal-xqbqdE5RWZH4h9z/events"
-LUMA_PAGE = "https://luma.com/bioeng"
+ORG_SAMEAS: list[str] = []
 
 USER_AGENT = "bioeng.io aggregator/0.1 (+https://bioeng.io; hello@bioeng.io)"
 FETCH_TIMEOUT = 40
@@ -843,7 +833,6 @@ footer p{max-width:64ch;margin:0 0 4px}
 .golink a{font-family:var(--serif);font-size:16px;color:var(--stain);border-bottom:1px solid currentColor}
 .abs{font-family:var(--serif);font-size:15.5px;line-height:1.55;max-width:66ch}
 .tlist a{display:inline-block;color:var(--stain);margin-right:14px}
-.cal{width:100%;height:440px;border:1px solid var(--rule);border-radius:4px;margin:10px 0}
 .blurb{font-family:var(--serif);font-size:16px;line-height:1.5;max-width:66ch;margin:4px 0 2px}
 """
 
@@ -903,7 +892,8 @@ def ld_org() -> dict:
     return {
         "@context": "https://schema.org", "@type": "Organization",
         "@id": f"{SITE_URL}/#org", "name": ORG_NAME,
-        "url": f"{SITE_URL}/", "email": CONTACT, "sameAs": ORG_SAMEAS,
+                "url": f"{SITE_URL}/", "email": CONTACT,
+        **({"sameAs": ORG_SAMEAS} if ORG_SAMEAS else {}),
         "logo": f"{SITE_URL}/icon-512.png",
         "description": ("bioeng.io is a curated board of bioengineering news, preprints, "
                         "papers and jobs, rebuilt daily."),
@@ -983,7 +973,6 @@ def layout(title: str, active: str, body: str, now: dt.datetime, desc: str = TAG
 <p class="flinks"><a href="/programs.html">Departments</a> <a href="/announcements.html">Announcements</a> <a href="/about.html">About</a>
 <a href="/feed.xml">RSS</a> <a href="/data/items.json">JSON</a>
 <a href="mailto:hello@bioeng.io">hello@bioeng.io</a></p>
-<p>Meet in person: <a href="https://svbioeng.com/">Silicon Valley Bioengineering</a>, talks and team forming in the South Bay.</p>
 <p>Headlines link straight to their publishers: only the title and the source appear here.</p>
 <p>Last gathered {esc(stamp)}.</p>
 </footer>
@@ -1252,11 +1241,6 @@ else it holds the title and the link only. Every item links to its publisher.
 
 {topic_lines}
 
-## Related
-
-- [Silicon Valley Bioengineering](https://svbioeng.com/): the in-person community behind
-  bioeng.io. Talks and team forming in the South Bay. Events at https://svbioeng.com/events/.
-
 ## Contact
 
 {CONTACT}
@@ -1395,11 +1379,6 @@ def render_about(sources: list[dict]) -> str:
         rows = "".join(f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a></li>'
                        for s in sources if s["section"] == sec)
         return rows
-    events = (f"""<h2>Events</h2>
-<p>Upcoming events are on <a href="{LUMA_PAGE}">Luma</a>; subscribe there to get them in
-your own calendar.</p>
-<iframe class="cal" src="{LUMA_EMBED}" loading="lazy" title="Upcoming events"></iframe>
-""" if SHOW_EVENTS else "")
     return f"""<h1>About</h1>
 <p>bioeng.io gathers new preprints, papers, company news and community discussion from
 across bioengineering, every day, and puts the most worthwhile of it on one page.
@@ -1412,13 +1391,7 @@ and the link, nothing more.</p>
 <p>bioeng.io is independent and not affiliated with any of the publishers it links to.
 Corrections, feeds worth adding and anything else:
 <a href="mailto:{CONTACT}">{CONTACT}</a>.</p>
-<h2>In person</h2>
-<p>bioeng.io has an in-person side: <a href="https://svbioeng.com/">Silicon Valley
-Bioengineering</a> (SV BioEng), a South Bay community for developers, engineers,
-biologists, founders, researchers and students working where software, hardware and
-biology meet. Talks and team forming. Upcoming events are at
-<a href="https://svbioeng.com/events/">svbioeng.com/events</a>.</p>
-{events}<h2>How the front page is ordered</h2>
+<h2>How the front page is ordered</h2>
 <p>Each item gets a score that decays with age: the weight of its source, plus a bonus when
 several independent outlets carry the same story, plus whatever discussion it is getting on
 Hacker News, all divided by (hours&nbsp;old&nbsp;+&nbsp;2)<sup>{GRAVITY}</sup>.</p>
